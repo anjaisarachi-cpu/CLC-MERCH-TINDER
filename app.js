@@ -68,8 +68,7 @@
       '<button type="button" class="zoom-btn" aria-label="Zoom in on photo">⤢ Zoom</button></div>' +
       '<div class="info"><div class="row"><h3>' + esc(item.name) + '</h3><span class="price">~' + money(final(item.p5)) + '<small>est. final, each</small></span></div>' +
       '<div class="row meta"><span>' + esc(item.cut + " · " + item.type) + '</span><button type="button" class="pd-toggle" aria-expanded="' + priceOpen + '">Price details ' + (priceOpen ? "▴" : "▾") + "</button></div>" +
-      (priceOpen ? '<div class="pd"><div class="prices"><span>5 ordered: <b>' + money(item.p5) + '</b></span><span>10 ordered: <b>' + money(item.p10) + "</b></span></div>" +
-        '<p class="fine pnote">Per piece before 25% off. Estimate = 5-order price − 25% + 13% HST, free shipping.</p></div>' : "") +
+      (priceOpen ? '<div class="pd"><div class="prices"><span>5 ordered: <b>' + money(item.p5) + '</b></span><span>10 ordered: <b>' + money(item.p10) + "</b></span></div></div>" : "") +
       (idx === 0 && !tipDone ? '<div class="tip" role="note">Pick every colour you\'re OK with</div>' : "") +
       '<div class="dots" role="group" aria-label="Colours you\'d be OK with">' +
       item.colours.map((c) => '<button type="button" data-c="' + c.slug + '" aria-pressed="' + ok.includes(c.slug) + '" title="' + esc(c.name) + '" aria-label="' + esc(c.name) + '" style="background:' + c.hex + '"></button>').join("") +
