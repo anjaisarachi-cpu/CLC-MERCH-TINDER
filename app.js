@@ -70,7 +70,7 @@
   }
 
   let tipDone = false;
-  let priceOpen = false;
+  let priceOpen = false, sizeOpen = false;
   function renderCard() {
     const deck = $("deck");
     deck.innerHTML = "";
@@ -90,8 +90,13 @@
       '<img alt="' + esc(item.name + " in " + shownName) + '" referrerpolicy="no-referrer" src="' + bigSrc(item, shown) + '" onerror="this.onerror=null;this.src=\'' + imgSrc(item, shown) + '\'">' +
       '<button type="button" class="zoom-btn" aria-label="Zoom in on photo">⤢ Zoom</button></div>' +
       '<div class="info"><div class="row"><h3>' + esc(item.name) + '</h3><span class="price">~' + money(final(item.p5)) + '<small>est. final, each</small></span></div>' +
-      '<div class="row meta"><span>' + esc(item.cut + " · " + item.type) + '</span><button type="button" class="pd-toggle" aria-expanded="' + priceOpen + '">Price details ' + (priceOpen ? "▴" : "▾") + "</button></div>" +
+      '<div class="row meta"><span>' + esc(item.cut + " · " + item.type) + '</span><span class="toggles"><button type="button" class="pd-toggle" data-t="price" aria-expanded="' + priceOpen + '">Prices ' + (priceOpen ? "▴" : "▾") + '</button><button type="button" class="pd-toggle" data-t="size" aria-expanded="' + sizeOpen + '">Sizes ' + (sizeOpen ? "▴" : "▾") + "</button></span></div>" +
       (priceOpen ? '<div class="pd"><div class="prices"><span>5 ordered: <b>' + money(item.p5) + '</b></span><span>10 ordered: <b>' + money(item.p10) + "</b></span></div></div>" : "") +
+      (sizeOpen ? '<div class="pd">' + (item.sizes
+        ? '<table class="sz"><thead><tr><th>in.</th>' + item.sizes.cols.map((c) => "<th>" + esc(c) + "</th>").join("") + "</tr></thead><tbody>" +
+          item.sizes.rows.map((r) => "<tr><th>" + esc(r[0]) + "</th>" + r.slice(1).map((v) => "<td>" + esc(v) + "</td>").join("") + "</tr>").join("") + "</tbody></table>" +
+          '<p class="fine pnote">Garment measurements in inches. Chest is all the way around.' + (item.sizesNote ? " " + esc(item.sizesNote) : "") + "</p>"
+        : '<p class="fine pnote">ImprintNow doesn\'t list measurements for this one.</p>') + "</div>" : "") +
       (idx === 0 && !tipDone ? '<div class="tip" role="note">Pick every colour you\'re OK with</div>' : "") +
       '<div class="dots" role="group" aria-label="Colours you\'d be OK with">' +
       item.colours.map((c) => '<button type="button" data-c="' + c.slug + '" aria-pressed="' + ok.includes(c.slug) + '" title="' + esc(c.name) + '" aria-label="' + esc(c.name) + '" style="background:' + c.hex + '"></button>').join("") +
@@ -119,9 +124,11 @@
     card.querySelector(".zoom-btn").addEventListener("click", (e) => { e.stopPropagation(); openZoom(); });
     card.querySelector(".zoom-btn").addEventListener("pointerdown", (e) => e.stopPropagation());
     card.querySelector(".ext").addEventListener("pointerdown", (e) => e.stopPropagation());
-    const pt = card.querySelector(".pd-toggle");
-    pt.addEventListener("pointerdown", (e) => e.stopPropagation());
-    pt.addEventListener("click", (e) => { e.stopPropagation(); priceOpen = !priceOpen; renderCard(); });
+    card.querySelectorAll(".pd-toggle").forEach((pt) => {
+      pt.addEventListener("pointerdown", (e) => e.stopPropagation());
+      pt.addEventListener("click", (e) => { e.stopPropagation(); if (pt.dataset.t === "size") sizeOpen = !sizeOpen; else priceOpen = !priceOpen; renderCard(); });
+    });
+    const pdBox = card.querySelector(".sz"); if (pdBox) pdBox.addEventListener("pointerdown", (e) => e.stopPropagation());
     card.querySelector(".photo img").addEventListener("click", openZoom);
     const all = card.querySelector("[data-all]");
     if (all) all.addEventListener("click", (e) => { e.stopPropagation(); okColours[item.id] = item.colours.map((c) => c.slug); renderCard(); });
