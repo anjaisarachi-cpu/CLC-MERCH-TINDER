@@ -47,6 +47,7 @@
   }
 
   let tipDone = false;
+  let priceOpen = false;
   function renderCard() {
     const deck = $("deck");
     deck.innerHTML = "";
@@ -66,14 +67,15 @@
       '<img alt="' + esc(item.name + " in " + shownName) + '" referrerpolicy="no-referrer" src="' + bigSrc(item, shown) + '" onerror="this.onerror=null;this.src=\'' + imgSrc(item, shown) + '\'">' +
       '<button type="button" class="zoom-btn" aria-label="Zoom in on photo">⤢ Zoom</button></div>' +
       '<div class="info"><div class="row"><h3>' + esc(item.name) + '</h3><span class="price">~' + money(final(item.p5)) + '<small>est. final, each</small></span></div>' +
-      '<div class="meta">' + esc(item.cut + " · " + item.type) + ' · <a href="' + esc(item.url) + '" target="_blank" rel="noopener">View on ImprintNow ↗</a></div>' +
-      '<div class="prices"><span>5 ordered: <b>' + money(item.p5) + '</b></span><span>10 ordered: <b>' + money(item.p10) + "</b></span></div>" +
-      '<p class="fine pnote">Unit prices are before 25% off. Estimate = 5-order price − 25% + 13% HST, free shipping.</p>' +
+      '<div class="row meta"><span>' + esc(item.cut + " · " + item.type) + '</span><button type="button" class="pd-toggle" aria-expanded="' + priceOpen + '">Price details ' + (priceOpen ? "▴" : "▾") + "</button></div>" +
+      (priceOpen ? '<div class="pd"><div class="prices"><span>5 ordered: <b>' + money(item.p5) + '</b></span><span>10 ordered: <b>' + money(item.p10) + "</b></span></div>" +
+        '<p class="fine pnote">Per piece before 25% off. Estimate = 5-order price − 25% + 13% HST, free shipping.</p></div>' : "") +
       (idx === 0 && !tipDone ? '<div class="tip" role="note">Pick every colour you\'re OK with</div>' : "") +
       '<div class="dots" role="group" aria-label="Colours you\'d be OK with">' +
       item.colours.map((c) => '<button type="button" data-c="' + c.slug + '" aria-pressed="' + ok.includes(c.slug) + '" title="' + esc(c.name) + '" aria-label="' + esc(c.name) + '" style="background:' + c.hex + '"></button>').join("") +
       "</div>" +
-      '<p class="cname">OK with: <b>' + esc(names.join(", ")) + "</b>" + (item.colours.length > 1 ? (names.length < item.colours.length ? ' · <button type="button" class="link" data-all>any colour</button>' : "") : "") + "</p></div>";
+      '<p class="cname">OK with: <b>' + esc(names.join(", ")) + "</b>" + (item.colours.length > 1 ? (names.length < item.colours.length ? ' · <button type="button" class="link" data-all>any colour</button>' : "") : "") + "</p>" +
+      '<a class="ext" href="' + esc(item.url) + '" target="_blank" rel="noopener">View on ImprintNow ↗</a></div>';
     deck.appendChild(card);
     card.querySelectorAll(".dots button").forEach((b) =>
       b.addEventListener("click", (e) => {
@@ -94,7 +96,10 @@
     };
     card.querySelector(".zoom-btn").addEventListener("click", (e) => { e.stopPropagation(); openZoom(); });
     card.querySelector(".zoom-btn").addEventListener("pointerdown", (e) => e.stopPropagation());
-    card.querySelector(".meta a").addEventListener("pointerdown", (e) => e.stopPropagation());
+    card.querySelector(".ext").addEventListener("pointerdown", (e) => e.stopPropagation());
+    const pt = card.querySelector(".pd-toggle");
+    pt.addEventListener("pointerdown", (e) => e.stopPropagation());
+    pt.addEventListener("click", (e) => { e.stopPropagation(); priceOpen = !priceOpen; renderCard(); });
     card.querySelector(".photo img").addEventListener("click", openZoom);
     const all = card.querySelector("[data-all]");
     if (all) all.addEventListener("click", (e) => { e.stopPropagation(); okColours[item.id] = item.colours.map((c) => c.slug); renderCard(); });
