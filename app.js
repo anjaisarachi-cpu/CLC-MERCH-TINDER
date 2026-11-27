@@ -42,6 +42,7 @@
     return item.colours.filter((c) => (okColours[item.id] || []).includes(c.slug)).map((c) => c.name);
   }
 
+  let tipDone = false;
   function renderCard() {
     const deck = $("deck");
     deck.innerHTML = "";
@@ -61,6 +62,7 @@
       '<img alt="' + esc(item.name + " in " + shownName) + '" src="' + imgSrc(item, shown) + '"></div>' +
       '<div class="info"><div class="row"><h3>' + esc(item.name) + '</h3><span class="price">' + money(item.p5) + "</span></div>" +
       '<div class="row meta"><span>' + esc(item.cut + " · " + item.type) + "</span><span>each, before 25% off</span></div>" +
+      (idx === 0 && !tipDone ? '<div class="tip" role="note">Pick every colour you\'re OK with</div>' : "") +
       '<div class="dots" role="group" aria-label="Colours you\'d be OK with">' +
       item.colours.map((c) => '<button type="button" data-c="' + c.slug + '" aria-pressed="' + ok.includes(c.slug) + '" title="' + esc(c.name) + '" aria-label="' + esc(c.name) + '" style="background:' + c.hex + '"></button>').join("") +
       "</div>" +
@@ -69,6 +71,7 @@
     card.querySelectorAll(".dots button").forEach((b) =>
       b.addEventListener("click", (e) => {
         e.stopPropagation();
+        tipDone = true;
         const c = b.dataset.c, list = okColours[item.id];
         if (list.includes(c)) { if (list.length > 1) list.splice(list.indexOf(c), 1); shownColour[item.id] = c; }
         else { list.push(c); shownColour[item.id] = c; }
@@ -84,6 +87,7 @@
   function decide(choice) {
     const item = order[idx];
     if (!item) return;
+    tipDone = true;
     answers[item.id] = { choice, colours: colourNames(item) };
     const card = $("deck").querySelector(".card");
     if (card) {

@@ -50,7 +50,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--gold);outline-of
 .card.dragging{transition:none}
 .card .photo{flex:1;min-height:0;background:#fff;display:grid;place-items:center;position:relative}
 .card .photo img{max-width:82%;max-height:100%;object-fit:contain;pointer-events:none}
-.card .info{padding:14px 18px 18px;display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line)}
+.card .info{position:relative;padding:14px 18px 18px;display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line)}
 .card .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .card .price{font-family:var(--head);font-weight:800;font-size:20px;white-space:nowrap}
 .card .meta{font-size:14px;color:var(--muted)}
@@ -88,3 +88,7 @@ details p{margin-top:8px}
 .bar{height:6px;border-radius:3px;background:var(--line);margin-top:6px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--like)}
 @media (prefers-reduced-motion:reduce){.card{transition:none}}
+.tip{position:relative;align-self:flex-start;background:var(--gold);color:var(--black);font:700 14px var(--head);padding:7px 12px;border-radius:10px;margin:2px 0 4px;animation:tipbob 1.2s ease-in-out infinite}
+.tip::after{content:"";position:absolute;left:18px;bottom:-7px;border:7px solid transparent;border-bottom:0;border-top-color:var(--gold)}
+@keyframes tipbob{50%{transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){.tip{animation:none}}
