@@ -52,7 +52,11 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--gold);outline-of
 .card .photo img{max-width:82%;max-height:100%;object-fit:contain;pointer-events:none}
 .card .info{position:relative;padding:14px 18px 18px;display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line)}
 .card .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-.card .price{font-family:var(--head);font-weight:800;font-size:20px;white-space:nowrap}
+.card .price{font-family:var(--head);font-weight:800;font-size:22px;white-space:nowrap;text-align:right;color:var(--like)}
+.card .price small{display:block;font:500 11px var(--body);color:var(--muted)}
+.card .prices{display:flex;gap:14px;font-size:14px;color:var(--muted)}
+.card .prices b{color:var(--ink)}
+.card .pnote{font-size:11.5px;line-height:1.35;margin:0}
 .card .meta{font-size:14px;color:var(--muted)}
 .badge{position:absolute;top:14px;left:14px;background:var(--navy);color:#fff;font:700 12px var(--head);letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:8px}
 .stamp{position:absolute;top:22px;font:800 30px var(--head);padding:4px 12px;border:4px solid;border-radius:10px;opacity:0;transform:rotate(-12deg)}

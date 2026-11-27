@@ -4,6 +4,8 @@
   const URL_ = window.SCRIPT_URL;
   const $ = (id) => document.getElementById(id);
   const money = (v) => "$" + v.toFixed(2);
+  const HST = 0.13, OFF = 0.25;
+  const final = (p) => p * (1 - OFF) * (1 + HST); // free standard shipping
   const imgSrc = (item, slug) => "img/" + item.id + "--" + slug + ".webp";
   const esc = (s) => String(s).replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
   const store = {
@@ -60,8 +62,10 @@
       '<div class="photo">' + (item.pick ? '<span class="badge">Editor\'s pick</span>' : "") +
       '<span class="stamp yes">YES</span><span class="stamp no">NOPE</span>' +
       '<img alt="' + esc(item.name + " in " + shownName) + '" src="' + imgSrc(item, shown) + '"></div>' +
-      '<div class="info"><div class="row"><h3>' + esc(item.name) + '</h3><span class="price">' + money(item.p5) + "</span></div>" +
-      '<div class="row meta"><span>' + esc(item.cut + " · " + item.type) + "</span><span>each, before 25% off</span></div>" +
+      '<div class="info"><div class="row"><h3>' + esc(item.name) + '</h3><span class="price">~' + money(final(item.p5)) + '<small>est. final, each</small></span></div>' +
+      '<div class="meta">' + esc(item.cut + " · " + item.type) + "</div>" +
+      '<div class="prices"><span>5 ordered: <b>' + money(item.p5) + '</b></span><span>10 ordered: <b>' + money(item.p10) + "</b></span></div>" +
+      '<p class="fine pnote">Unit prices are before 25% off. Estimate = 5-order price − 25% + 13% HST, free shipping.</p>' +
       (idx === 0 && !tipDone ? '<div class="tip" role="note">Pick every colour you\'re OK with</div>' : "") +
       '<div class="dots" role="group" aria-label="Colours you\'d be OK with">' +
       item.colours.map((c) => '<button type="button" data-c="' + c.slug + '" aria-pressed="' + ok.includes(c.slug) + '" title="' + esc(c.name) + '" aria-label="' + esc(c.name) + '" style="background:' + c.hex + '"></button>').join("") +
@@ -137,7 +141,7 @@
       ? '<p class="fine">You liked ' + liked.length + ":</p>" + liked.map((i) => {
           const cs = answers[i.id].colours;
           const c = i.colours.find((x) => x.name === cs[0]) || i.colours[0];
-          return '<div class="mini"><img alt="" src="' + imgSrc(i, c.slug) + '"><div class="t">' + esc(i.name) + "<small>OK with " + esc(cs.join(", ")) + " · " + money(i.p5) + " before 25% off</small></div></div>";
+          return '<div class="mini"><img alt="" src="' + imgSrc(i, c.slug) + '"><div class="t">' + esc(i.name) + "<small>OK with " + esc(cs.join(", ")) + " · ~" + money(final(i.p5)) + " est. final</small></div></div>";
         }).join("")
       : '<p class="fine">You didn\'t like anything. That\'s fine, but tell us why below.</p>';
     show("s-size");
@@ -211,7 +215,7 @@
       const c = (top && i.colours.find((x) => x.name === top)) || i.colours[0];
       const pct = total ? Math.round((likers.length / total) * 100) : 0;
       return '<div class="res"><img alt="" src="' + imgSrc(i, c.slug) + '"><div><b>' + esc(i.name) + "</b>" +
-        '<div class="who">' + money(i.p5) + " before 25% off" + (top ? " · best colour: " + esc(top) + " (" + topN + " of " + likers.length + " OK)" : "") + "</div>" +
+        '<div class="who">' + "~" + money(final(i.p5)) + " est. final" + (top ? " · best colour: " + esc(top) + " (" + topN + " of " + likers.length + " OK)" : "") + "</div>" +
         '<div class="who">' + (likers.length ? esc(likers.map((p) => p.name).join(", ")) : "No likes yet") + "</div>" +
         '<div class="bar"><i style="width:' + pct + '%"></i></div></div>' +
         '<div class="count">' + likers.length + "<small>of " + total + "</small></div></div>";
