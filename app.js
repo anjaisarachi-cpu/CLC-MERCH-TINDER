@@ -36,7 +36,7 @@
     $("hello-name").textContent = name.split(" ")[0];
     show("s-intro");
   });
-  $("start").addEventListener("click", () => { idx = 0; answers = {}; renderCard(); show("s-swipe"); });
+  $("start").addEventListener("click", () => { idx = 0; renderCard(); show("s-swipe"); });
 
   // ---- deck ----
   // id -> array of colour slugs the person is OK with; shown = colour in the photo
@@ -161,17 +161,85 @@
   });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("zoom").hidden) closeZoom(); });
 
-  // ---- size + submit ----
+  // ---- team data (shared by last step + results) ----
+  async function fetchPeople() {
+    let people = [], ok = true;
+    if (URL_) {
+      try { people = await (await fetch(URL_ + "?t=" + Date.now())).json(); } catch (e) { ok = false; }
+    } else {
+      const m = store.get("submitted"); if (m) people = [m];
+    }
+    const mine = store.get("submitted");
+    if (mine) {
+      people = people.filter((p) => (p.name || "").toLowerCase() !== mine.name.toLowerCase());
+      people.push(mine); // our latest answer wins even if the sheet is a few seconds behind
+    }
+    return { people, ok };
+  }
+  function tally(people) {
+    return ITEMS.map((i) => {
+      const likers = people.filter((p) => (p.answers || []).some((a) => a.id === i.id && a.choice === "yes"));
+      const colours = {};
+      likers.forEach((p) => {
+        const a = p.answers.find((x) => x.id === i.id);
+        (a.colours || (a.colour ? [a.colour] : [])).forEach((n) => { colours[n] = (colours[n] || 0) + 1; });
+      });
+      const top = Object.entries(colours).sort((x, y) => y[1] - x[1])[0];
+      return { i, likers, top: top ? top[0] : null, topN: top ? top[1] : 0 };
+    }).sort((a, b) => b.likers.length - a.likers.length || a.i.p5 - b.i.p5);
+  }
+  function leadersHTML(rows) {
+    const pick = (f) => rows.find((r) => f(r.i) && r.likers.length);
+    const line = (label, r) => '<div class="lead-row"><span class="lab">' + label + "</span>" + (r
+      ? "<b>" + esc(r.i.name) + "</b><small>" + r.likers.length + (r.likers.length === 1 ? " like" : " likes") + (r.top ? " · " + esc(r.top) : "") + " · ~" + money(final(r.i.p5)) + "</small>"
+      : "<small>No likes yet</small>") + "</div>";
+    return '<div class="leaders"><h3>Current leaders</h3>' +
+      '<p class="fine">If we place one order</p>' + line("Everyone", pick(() => true)) +
+      '<p class="fine">If we place two orders</p>' + line("Men's", pick((i) => i.cut === "Men's")) + line("Women's", pick((i) => i.cut === "Women's")) +
+      "</div>";
+  }
+  const countText = (n) => n + (n === 1 ? " person has" : " people have") + " finished so far";
+
+  // ---- last step: review / edit picks ----
+  function renderEditor() {
+    const liked = order.filter((i) => answers[i.id] && answers[i.id].choice === "yes").length;
+    $("my-likes").innerHTML = '<p class="fine">You liked <b>' + liked + "</b> of " + order.length + ". Tap ♥ to change, and tap the dots for the colours you're OK with.</p>" +
+      order.map((i) => {
+        const yes = answers[i.id] && answers[i.id].choice === "yes";
+        if (!okColours[i.id]) okColours[i.id] = [i.colours[0].slug];
+        const ok = okColours[i.id];
+        const shown = ok[0];
+        return '<div class="mini' + (yes ? " on" : "") + '" data-id="' + i.id + '"><img alt="" src="' + imgSrc(i, shown) + '"><div class="t">' + esc(i.name) +
+          "<small>" + esc(i.cut) + " · ~" + money(final(i.p5)) + " est. final</small>" +
+          (yes ? '<div class="dots sm">' + i.colours.map((c) => '<button type="button" data-c="' + c.slug + '" aria-pressed="' + ok.includes(c.slug) + '" aria-label="' + esc(c.name) + '" title="' + esc(c.name) + '" style="background:' + c.hex + '"></button>').join("") + "</div>" : "") +
+          '</div><button type="button" class="heart" aria-pressed="' + yes + '" aria-label="Like ' + esc(i.name) + '">' + (yes ? "♥" : "♡") + "</button></div>";
+      }).join("");
+  }
+  $("my-likes").addEventListener("click", (e) => {
+    const row = e.target.closest(".mini"); if (!row) return;
+    const item = ITEMS.find((x) => x.id === row.dataset.id);
+    if (e.target.closest(".heart")) {
+      const yes = !(answers[item.id] && answers[item.id].choice === "yes");
+      answers[item.id] = { choice: yes ? "yes" : "no", colours: colourNames(item) };
+    } else if (e.target.dataset.c) {
+      const list = okColours[item.id], c = e.target.dataset.c;
+      if (list.includes(c)) { if (list.length > 1) list.splice(list.indexOf(c), 1); } else list.push(c);
+      answers[item.id].colours = colourNames(item);
+    } else return;
+    renderEditor();
+  });
+  async function teamMini() {
+    $("team-mini").innerHTML = '<p class="fine">Loading the team\'s picks…</p>';
+    const { people, ok } = await fetchPeople();
+    const others = people.filter((p) => !store.get("submitted") || p.name.toLowerCase() !== store.get("submitted").name.toLowerCase());
+    if (!ok) { $("team-mini").innerHTML = ""; return; }
+    $("team-mini").innerHTML = '<p class="count-line">' + countText(people.length) + "</p>" + (people.length ? leadersHTML(tally(people)) : "");
+    void others;
+  }
   function finishDeck() {
-    const liked = order.filter((i) => answers[i.id] && answers[i.id].choice === "yes");
-    $("my-likes").innerHTML = liked.length
-      ? '<p class="fine">You liked ' + liked.length + ":</p>" + liked.map((i) => {
-          const cs = answers[i.id].colours;
-          const c = i.colours.find((x) => x.name === cs[0]) || i.colours[0];
-          return '<div class="mini"><img alt="" src="' + imgSrc(i, c.slug) + '"><div class="t">' + esc(i.name) + "<small>OK with " + esc(cs.join(", ")) + " · ~" + money(final(i.p5)) + " est. final</small></div></div>";
-        }).join("")
-      : '<p class="fine">You didn\'t like anything. That\'s fine, but tell us why below.</p>';
+    renderEditor();
     show("s-size");
+    teamMini();
   }
 
   $("size-form").addEventListener("submit", async (e) => {
@@ -182,7 +250,6 @@
       comment: $("comment").value.trim(),
       answers: order.map((i) => ({ id: i.id, item: i.name, choice: (answers[i.id] || {}).choice || "skip", colours: (answers[i.id] || {}).colours || [] }))
     };
-    store.set("submitted", payload);
     $("submit").disabled = true;
     $("submit-msg").textContent = "Sending…";
     if (URL_) {
@@ -194,60 +261,79 @@
         return;
       }
     }
+    store.set("submitted", payload);
     $("submit").disabled = false;
     $("submit-msg").textContent = "";
     show("s-results");
     loadResults();
   });
 
-  $("redo").addEventListener("click", () => { show("s-intro"); });
+  function startOver() {
+    answers = {}; idx = 0; tipDone = false;
+    Object.keys(okColours).forEach((k) => delete okColours[k]);
+    Object.keys(shownColour).forEach((k) => delete shownColour[k]);
+    show("s-intro");
+  }
+  $("restart").addEventListener("click", startOver);
+  $("restart2").addEventListener("click", startOver);
+  $("edit").addEventListener("click", () => { renderEditor(); show("s-size"); teamMini(); });
 
   // ---- results ----
-  async function loadResults() {
+  let view = "item";
+  document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => {
+    view = b.dataset.view;
+    document.querySelectorAll(".tabs button").forEach((x) => x.setAttribute("aria-selected", x === b));
+    loadResults(true);
+  }));
+  let lastPeople = null;
+  async function loadResults(cached) {
     const box = $("results");
-    let people = [];
-    if (URL_) {
-      try {
-        const r = await fetch(URL_ + "?t=" + Date.now());
-        people = await r.json();
-      } catch (e) {
-        $("results-meta").textContent = "Couldn't load the team's picks right now. Try again in a minute.";
-      }
-    } else {
-      const mine = store.get("submitted");
-      if (mine) people = [mine];
-      $("results-meta").textContent = "Team results aren't connected yet, so this shows only your picks.";
+    let people;
+    if (cached && lastPeople) people = lastPeople;
+    else {
+      const r = await fetchPeople();
+      people = r.people; lastPeople = people;
+      if (!r.ok) $("results-meta").textContent = "Couldn't load the team's picks right now. Try again in a minute.";
+      else if (!URL_) $("results-meta").textContent = "Team results aren't connected yet, so this shows only your picks.";
+      else $("results-meta").textContent = countText(people.length) + ".";
     }
-    // make sure our own latest answer counts even if the sheet is a few seconds behind
-    const mine = store.get("submitted");
-    if (mine && !people.some((p) => (p.name || "").toLowerCase() === mine.name.toLowerCase())) people.push(mine);
-
     const total = people.length;
-    if (URL_ && total) $("results-meta").textContent = total + (total === 1 ? " person has" : " people have") + " voted so far.";
-    const rows = ITEMS.map((i) => {
-      const likers = people.filter((p) => (p.answers || []).some((a) => a.id === i.id && a.choice === "yes"));
-      const colours = {};
-      likers.forEach((p) => {
-        const a = p.answers.find((x) => x.id === i.id);
-        const list = a.colours || (a.colour ? [a.colour] : []);
-        list.forEach((n) => { colours[n] = (colours[n] || 0) + 1; });
-      });
-      // a colour everyone who liked it is OK with is what a one-colour batch needs
-      const ranked = Object.entries(colours).sort((a, b) => b[1] - a[1]);
-      const top = ranked[0];
-      return { i, likers, top: top ? top[0] : null, topN: top ? top[1] : 0 };
-    }).sort((a, b) => b.likers.length - a.likers.length || a.i.p5 - b.i.p5);
-
+    const rows = tally(people);
+    $("leaders").innerHTML = total ? leadersHTML(rows) : "";
+    if (view === "person") {
+      box.innerHTML = people.slice().sort((a, b) => a.name.localeCompare(b.name)).map((p) => {
+        const likes = (p.answers || []).filter((a) => a.choice === "yes");
+        return '<div class="person"><b>' + esc(p.name) + '</b><span class="fine"> · ' + likes.length + (likes.length === 1 ? " like" : " likes") + "</span>" +
+          (likes.length ? "<ul>" + likes.map((a) => { const it = ITEMS.find((x) => x.id === a.id); return "<li>" + esc(it ? it.name : a.item) + ' <span class="fine">(' + esc((a.colours || (a.colour ? [a.colour] : [])).join(", ")) + ")</span></li>"; }).join("") + "</ul>" : '<p class="fine">Didn\'t like anything</p>') +
+          "</div>";
+      }).join("") || '<p class="fine">No one yet.</p>';
+      return;
+    }
     box.innerHTML = rows.map(({ i, likers, top, topN }) => {
       const c = (top && i.colours.find((x) => x.name === top)) || i.colours[0];
       const pct = total ? Math.round((likers.length / total) * 100) : 0;
       return '<div class="res"><img alt="" src="' + imgSrc(i, c.slug) + '"><div><b>' + esc(i.name) + "</b>" +
         '<div class="who">' + "~" + money(final(i.p5)) + " est. final" + (top ? " · best colour: " + esc(top) + " (" + topN + " of " + likers.length + " OK)" : "") + "</div>" +
-        '<div class="who">' + (likers.length ? esc(likers.map((p) => p.name).join(", ")) : "No likes yet") + "</div>" +
+        '<div class="who">' + (likers.length ? "Liked by " + esc(likers.map((p) => p.name).join(", ")) : "No likes yet") + "</div>" +
         '<div class="bar"><i style="width:' + pct + '%"></i></div></div>' +
         '<div class="count">' + likers.length + "<small>of " + total + "</small></div></div>";
     }).join("");
   }
+
+  // returning visitor: restore their last submission so "edit" starts from it
+  (function restore() {
+    const m = store.get("submitted");
+    if (!m || !m.answers) return;
+    m.answers.forEach((a) => {
+      const it = ITEMS.find((x) => x.id === a.id); if (!it) return;
+      const cs = a.colours || (a.colour ? [a.colour] : []);
+      const slugs = it.colours.filter((c) => cs.includes(c.name)).map((c) => c.slug);
+      okColours[it.id] = slugs.length ? slugs : [it.colours[0].slug];
+      if (a.choice === "yes" || a.choice === "no") answers[it.id] = { choice: a.choice, colours: cs };
+    });
+    if (m.size) $("size").value = m.size;
+    if (m.comment) $("comment").value = m.comment;
+  })();
 
   // returning visitor who already submitted: offer results straight away
   if (name && store.get("submitted")) {

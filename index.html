@@ -6,6 +6,8 @@
 <title>CLC Merch</title>
 <meta name="description" content="Corporate Law Club merch: swipe on Columbia pieces and see what the team picked.">
 <meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Public+Sans:wght@400;500;600&display=swap">
@@ -89,6 +91,8 @@
   <section class="screen" id="s-size" hidden>
     <div class="wrap stack-lg">
       <h2>Last step</h2>
+      <div id="team-mini"></div>
+      <h3>Your picks</h3>
       <div id="my-likes" class="mini-list"></div>
       <form id="size-form" class="stack">
         <label for="size">Your size</label>
@@ -101,6 +105,7 @@
         <button class="btn primary" type="submit" id="submit">Send my picks</button>
         <p class="fine" id="submit-msg"></p>
       </form>
+      <button class="btn ghost" id="restart2" type="button">Start over from the beginning</button>
     </div>
   </section>
 
@@ -109,10 +114,16 @@
     <div class="wrap stack-lg">
       <p class="eyebrow">Thanks, your picks are in</p>
       <h2>What the team wants</h2>
-      <p class="fine" id="results-meta">Loading…</p>
+      <p class="count-line" id="results-meta">Loading…</p>
+      <div id="leaders"></div>
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" data-view="item" aria-selected="true">By item</button>
+        <button type="button" role="tab" data-view="person" aria-selected="false">Who liked what</button>
+      </div>
       <div id="results" class="results"></div>
       <p class="fine">Estimates are per piece after 25% off, with 13% HST and free shipping. Check back later to see more votes.</p>
-      <button class="btn ghost" id="redo">Change my answers</button>
+      <button class="btn primary" id="edit" type="button">Edit my picks</button>
+      <button class="btn ghost" id="restart" type="button">Start over from the beginning</button>
     </div>
   </section>
 
