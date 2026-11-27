@@ -28,11 +28,12 @@
 
   // ---- who are you ----
   const TEAM = ["Ali", "Sonia", "Geffen", "Julia", "Libby", "Shifa", "Charlie", "Liam", "Catie", "Anjais"];
+  const EMOJI = { Ali: "👴" }; // shown on the button only; the saved name stays plain
   let teamPeople = [];
   function renderPeople() {
     const done = new Set(teamPeople.map((p) => (p.name || "").toLowerCase()));
     $("people").innerHTML = TEAM.map((n) => '<button type="button" class="who-btn' + (done.has(n.toLowerCase()) ? " done" : "") + '" data-n="' + n + '">' +
-      esc(n) + (done.has(n.toLowerCase()) ? '<small>✓ voted</small>' : "") + "</button>").join("");
+      esc(n) + (EMOJI[n] ? " " + EMOJI[n] : "") + (done.has(n.toLowerCase()) ? '<small>✓ voted</small>' : "") + "</button>").join("");
     $("people-meta").textContent = done.size ? done.size + " of " + TEAM.length + " have voted. Tap your name to vote or see how it's going." : "Tap your name to start.";
   }
   renderPeople();
