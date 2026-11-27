@@ -144,3 +144,9 @@ details p{margin-top:8px}
 .sz thead th{color:var(--muted);font-weight:600;border-bottom:1px solid var(--line)}
 .sz tbody th{text-align:left;color:var(--muted);font-weight:600}
 .pd{overflow-x:auto}
+.sz-all{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.sz-all>summary{font-weight:700;color:var(--navy)}
+.sz-head{margin:12px 0 4px;font-size:11px}
+.sz-item{border-top:1px solid var(--line);padding:8px 0}
+.sz-item summary{font-weight:600;font-size:14px;color:var(--ink)}
+.sz-wrap{overflow-x:auto;margin-top:6px}
