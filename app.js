@@ -26,16 +26,38 @@
     window.scrollTo(0, 0);
   }
 
-  // ---- name ----
-  $("name").value = name;
-  $("name-form").addEventListener("submit", (e) => {
-    e.preventDefault();
-    name = $("name").value.trim();
-    if (!name) return;
-    store.set("name", name);
-    $("hello-name").textContent = name.split(" ")[0];
-    show("s-intro");
+  // ---- who are you ----
+  const TEAM = ["Ali", "Sonia", "Geffen", "Julia", "Libby", "Shifa", "Charlie", "Liam", "Catie", "Anjais"];
+  let teamPeople = [];
+  function renderPeople() {
+    const done = new Set(teamPeople.map((p) => (p.name || "").toLowerCase()));
+    $("people").innerHTML = TEAM.map((n) => '<button type="button" class="who-btn' + (done.has(n.toLowerCase()) ? " done" : "") + '" data-n="' + n + '">' +
+      esc(n) + (done.has(n.toLowerCase()) ? '<small>✓ voted</small>' : "") + "</button>").join("");
+    $("people-meta").textContent = done.size ? done.size + " of " + TEAM.length + " have voted. Tap your name to vote or see how it's going." : "Tap your name to start.";
+  }
+  renderPeople();
+  if (URL_) fetch(URL_ + "?t=" + Date.now()).then((r) => r.json()).then((p) => { teamPeople = p; renderPeople(); }).catch(() => {});
+  $("people").addEventListener("click", (e) => {
+    const b = e.target.closest(".who-btn"); if (!b) return;
+    const picked = b.dataset.n;
+    if (picked !== name) { // different person on this device: forget the old one's local answers
+      store.set("submitted", null);
+      answers = {}; Object.keys(okColours).forEach((k) => delete okColours[k]);
+      $("size").value = ""; $("comment").value = "";
+    }
+    name = picked; store.set("name", name);
+    $("hello-name").textContent = name;
+    const theirs = teamPeople.find((p) => (p.name || "").toLowerCase() === name.toLowerCase());
+    if (theirs) {
+      const mine = store.get("submitted");
+      const payload = mine && mine.name === name ? mine : { name, size: "", comment: "", answers: theirs.answers || [] };
+      store.set("submitted", payload);
+      hydrate(payload);
+      show("s-results"); loadResults();
+    } else show("s-intro");
   });
+  $("switch").addEventListener("click", () => { show("s-name"); });
+
   $("start").addEventListener("click", () => { idx = 0; renderCard(); show("s-swipe"); });
 
   // ---- deck ----
@@ -202,7 +224,7 @@
       '<p class="fine">If we place two orders</p>' + line("Men's", pick((i) => i.cut === "Men's")) + line("Women's", pick((i) => i.cut === "Women's")) +
       "</div>";
   }
-  const countText = (n) => n + (n === 1 ? " person has" : " people have") + " finished so far";
+  const countText = (n) => n + " of " + TEAM.length + " have voted so far";
 
   // ---- last step: review / edit picks ----
   function renderEditor() {
@@ -296,7 +318,7 @@
     if (cached && lastPeople) people = lastPeople;
     else {
       const r = await fetchPeople();
-      people = r.people; lastPeople = people;
+      people = r.people; lastPeople = people; if (r.ok && URL_) { teamPeople = people; renderPeople(); }
       if (!r.ok) $("results-meta").textContent = "Couldn't load the team's picks right now. Try again in a minute.";
       else if (!URL_) $("results-meta").textContent = "Team results aren't connected yet, so this shows only your picks.";
       else $("results-meta").textContent = countText(people.length) + ".";
@@ -325,8 +347,7 @@
   }
 
   // returning visitor: restore their last submission so "edit" starts from it
-  (function restore() {
-    const m = store.get("submitted");
+  function hydrate(m) {
     if (!m || !m.answers) return;
     m.answers.forEach((a) => {
       const it = ITEMS.find((x) => x.id === a.id); if (!it) return;
@@ -337,10 +358,9 @@
     });
     if (m.size) $("size").value = m.size;
     if (m.comment) $("comment").value = m.comment;
-  })();
+  }
+  hydrate(store.get("submitted"));
 
   // returning visitor who already submitted: offer results straight away
-  if (name && store.get("submitted")) {
-    $("hello-name").textContent = name.split(" ")[0];
-  }
+  if (name) $("hello-name").textContent = name;
 })();

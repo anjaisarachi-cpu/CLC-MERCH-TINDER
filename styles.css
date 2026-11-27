@@ -131,3 +131,10 @@ details p{margin-top:8px}
 .card .photo{overflow:hidden}
 .card .photo img{position:absolute;top:12px;left:12px;width:calc(100% - 24px);height:calc(100% - 24px);max-width:none;max-height:none;object-fit:contain}
 .card .photo .badge,.card .photo .stamp,.card .photo .zoom-btn{z-index:1}
+.who-q{color:#fff;font-size:20px;margin-top:6px}
+.people{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.who-btn{font:700 17px var(--head);padding:14px 12px;border-radius:14px;border:1.5px solid #2a2a30;background:#16161a;color:#fff;cursor:pointer;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.who-btn small{font:600 11px var(--body);color:var(--gold);white-space:nowrap}
+.who-btn.done{border-color:#3a3320}
+.who-btn:hover,.who-btn:focus-visible{border-color:var(--gold);outline:none}
+.center-link{align-self:center;font-size:14px}

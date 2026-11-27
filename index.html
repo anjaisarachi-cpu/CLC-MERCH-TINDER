@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Public+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="styles.css?v=1795808377">
+<link rel="stylesheet" href="styles.css?v=1795808661">
 </head>
 <body>
 <main id="app">
@@ -22,11 +22,9 @@
       <img class="logo" src="img/clc-logo-white.png" alt="CLC Corporate Law Club">
       <h1>Merch time</h1>
       <p class="lead">Swipe right on what you'd wear, left on what you wouldn't. Takes about two minutes.</p>
-      <form id="name-form" class="stack">
-        <label for="name">What's your name?</label>
-        <input id="name" name="name" autocomplete="name" required maxlength="60" placeholder="First and last name">
-        <button class="btn primary" type="submit">Continue</button>
-      </form>
+      <h2 class="who-q">Who are you?</h2>
+      <div id="people" class="people"></div>
+      <p class="fine" id="people-meta"></p>
     </div>
   </section>
 
@@ -124,6 +122,7 @@
       <p class="fine">Estimates are per piece after 25% off, with 13% HST and free shipping. Check back later to see more votes.</p>
       <button class="btn primary" id="edit" type="button">Edit my picks</button>
       <button class="btn ghost" id="restart" type="button">Start over from the beginning</button>
+      <button class="link center-link" id="switch" type="button">Not you? Switch person</button>
     </div>
   </section>
 
@@ -133,8 +132,8 @@
   <img id="zoom-img" alt="" referrerpolicy="no-referrer">
   <p class="zoom-hint">Tap the photo to zoom in or out</p>
 </div>
-<script src="config.js?v=1795808377"></script>
-<script src="data.js?v=1795808377"></script>
-<script src="app.js?v=1795808377"></script>
+<script src="config.js?v=1795808661"></script>
+<script src="data.js?v=1795808661"></script>
+<script src="app.js?v=1795808661"></script>
 </body>
 </html>
