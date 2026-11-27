@@ -127,3 +127,7 @@ details p{margin-top:8px}
 .mini.on .heart{background:var(--like);color:#fff;border-color:var(--like)}
 .dots.sm{margin-top:6px;gap:6px}
 .dots.sm button{width:22px;height:22px;border-width:2px}
+/* keep the photo inside its box on iOS Safari */
+.card .photo{overflow:hidden}
+.card .photo img{position:absolute;top:12px;left:12px;width:calc(100% - 24px);height:calc(100% - 24px);max-width:none;max-height:none;object-fit:contain}
+.card .photo .badge,.card .photo .stamp,.card .photo .zoom-btn{z-index:1}
