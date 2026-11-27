@@ -81,7 +81,7 @@
         <button class="round no" id="btn-no" aria-label="Pass">✕</button>
         <button class="round yes" id="btn-yes" aria-label="Like">♥</button>
       </div>
-      <p class="hint fine">Swipe or use the buttons. Tap every colour dot you'd be OK with: each batch will be one colour.</p>
+      <p class="hint fine">Swipe or use the buttons. Tap the photo to zoom. Tap every colour dot you'd be OK with: each batch will be one colour.</p>
     </div>
   </section>
 
@@ -117,6 +117,11 @@
   </section>
 
 </main>
+<div class="zoom" id="zoom" role="dialog" aria-modal="true" aria-label="Photo" hidden>
+  <button type="button" class="zoom-close" id="zoom-close" aria-label="Close">✕</button>
+  <img id="zoom-img" alt="" referrerpolicy="no-referrer">
+  <p class="zoom-hint">Tap the photo to zoom in or out</p>
+</div>
 <script src="config.js"></script>
 <script src="data.js"></script>
 <script src="app.js"></script>

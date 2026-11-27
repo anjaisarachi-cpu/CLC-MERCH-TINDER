@@ -13,17 +13,20 @@ window.ITEMS = [
    {
     "slug": "collegiate-navy",
     "name": "Collegiate Navy",
-    "hex": "#1f2a48"
+    "hex": "#1f2a48",
+    "full": "20250821-1d720a60-7e65-11f0-8c58-f936620b23fa.jpg"
    },
    {
     "slug": "black",
     "name": "Black",
-    "hex": "#1a1a1c"
+    "hex": "#1a1a1c",
+    "full": "20250821-17c02170-7e65-11f0-a95b-27f5fda7611e.jpg"
    },
    {
     "slug": "charcoal-heather",
     "name": "Charcoal Heather",
-    "hex": "#4b4c52"
+    "hex": "#4b4c52",
+    "full": "20250821-1aa3dbd0-7e65-11f0-bc1c-9d32e6f7b970.jpg"
    }
   ]
  },
@@ -40,22 +43,26 @@ window.ITEMS = [
    {
     "slug": "collegiate-navy",
     "name": "Collegiate Navy",
-    "hex": "#1f2a48"
+    "hex": "#1f2a48",
+    "full": "20250821-50808d00-7e62-11f0-99cc-bdd5375f0a60.jpg"
    },
    {
     "slug": "black",
     "name": "Black",
-    "hex": "#1a1a1c"
+    "hex": "#1a1a1c",
+    "full": "20250821-4b906830-7e62-11f0-8227-51eeefa10fcf.jpg"
    },
    {
     "slug": "charcoal-heather",
     "name": "Charcoal Heather",
-    "hex": "#4b4c52"
+    "hex": "#4b4c52",
+    "full": "20250821-4e0a7830-7e62-11f0-85c0-c9126d32c6ff.jpg"
    },
    {
     "slug": "oatmeal-heather",
     "name": "Oatmeal Heather",
-    "hex": "#d9d0bf"
+    "hex": "#d9d0bf",
+    "full": "20250821-52fa90c0-7e62-11f0-b0eb-d16421a875ca.jpg"
    }
   ]
  },
@@ -72,17 +79,20 @@ window.ITEMS = [
    {
     "slug": "black",
     "name": "Black",
-    "hex": "#1a1a1c"
+    "hex": "#1a1a1c",
+    "full": "20250821-187a9d70-7e57-11f0-a1cd-a96b0e902174.jpg"
    },
    {
     "slug": "city-grey-heather",
     "name": "City Grey Heather",
-    "hex": "#9b9ea3"
+    "hex": "#9b9ea3",
+    "full": "20250821-1af041d0-7e57-11f0-85a9-bd114eed0b85.jpg"
    },
    {
     "slug": "dark-mountain-heather",
     "name": "Dark Mountain Heather",
-    "hex": "#3e4a53"
+    "hex": "#3e4a53",
+    "full": "20250821-1d02bf10-7e57-11f0-949c-2339c008ce2b.jpg"
    }
   ]
  },
@@ -99,12 +109,14 @@ window.ITEMS = [
    {
     "slug": "black",
     "name": "Black",
-    "hex": "#1a1a1c"
+    "hex": "#1a1a1c",
+    "full": "20250821-624cc240-7e62-11f0-8edc-697e29c0c1bd.jpg"
    },
    {
     "slug": "nocturnal",
     "name": "Nocturnal",
-    "hex": "#2b3456"
+    "hex": "#2b3456",
+    "full": "20250821-646da090-7e62-11f0-8ccf-a74d8b5e4963.jpg"
    }
   ]
  },
@@ -121,22 +133,26 @@ window.ITEMS = [
    {
     "slug": "collegiate-navy",
     "name": "Collegiate Navy",
-    "hex": "#1f2a48"
+    "hex": "#1f2a48",
+    "full": "20260108-60049614-b612-46ee-9d5b-08ebc10623d8.jpg"
    },
    {
     "slug": "black",
     "name": "Black",
-    "hex": "#1a1a1c"
+    "hex": "#1a1a1c",
+    "full": "20260108-26f2ee61-4391-4e4e-9600-1bfc7665dbad.jpg"
    },
    {
     "slug": "charcoal-heather",
     "name": "Charcoal Heather",
-    "hex": "#4b4c52"
+    "hex": "#4b4c52",
+    "full": "20260108-e7f6c713-3564-4538-a47d-a0b605ea87ea.jpg"
    },
    {
     "slug": "oatmeal-heather",
     "name": "Oatmeal Heather",
-    "hex": "#d9d0bf"
+    "hex": "#d9d0bf",
+    "full": "20260108-291f8c0d-1d18-46de-bcca-21efa86343c4.jpg"
    }
   ]
  },
@@ -153,17 +169,20 @@ window.ITEMS = [
    {
     "slug": "collegiate-navy",
     "name": "Collegiate Navy",
-    "hex": "#1f2a48"
+    "hex": "#1f2a48",
+    "full": "20250821-876d1840-7e62-11f0-8553-73d7e1ce8e47.jpg"
    },
    {
     "slug": "black",
     "name": "Black",
-    "hex": "#1a1a1c"
+    "hex": "#1a1a1c",
+    "full": "20250821-7f03cbb0-7e62-11f0-8384-6f3078aa8556.jpg"
    },
    {
     "slug": "charcoal-heather",
     "name": "Charcoal Heather",
-    "hex": "#4b4c52"
+    "hex": "#4b4c52",
+    "full": "20250821-8491ed50-7e62-11f0-943e-ef75ced94a57.jpg"
    }
   ]
  },
@@ -180,27 +199,32 @@ window.ITEMS = [
    {
     "slug": "collegiate-navy",
     "name": "Collegiate Navy",
-    "hex": "#1f2a48"
+    "hex": "#1f2a48",
+    "full": "20250821-c94d0ec0-7e5f-11f0-b803-251376863345.jpg"
    },
    {
     "slug": "black",
     "name": "Black",
-    "hex": "#1a1a1c"
+    "hex": "#1a1a1c",
+    "full": "20250821-c2d6de90-7e5f-11f0-97e0-1be6d7643ef2.jpg"
    },
    {
     "slug": "chalk",
     "name": "Chalk",
-    "hex": "#ece9e0"
+    "hex": "#ece9e0",
+    "full": "20250821-c546a250-7e5f-11f0-800e-0741220bbb64.jpg"
    },
    {
     "slug": "charcoal-heather",
     "name": "Charcoal Heather",
-    "hex": "#4b4c52"
+    "hex": "#4b4c52",
+    "full": "20250821-c6ea2500-7e5f-11f0-9375-5d152b55fe7d.jpg"
    },
    {
     "slug": "columbia-navy",
     "name": "Columbia Navy",
-    "hex": "#2a3456"
+    "hex": "#2a3456",
+    "full": "20250821-cd8b5be0-7e5f-11f0-ace9-05cbbffd9882.jpg"
    }
   ]
  },
@@ -217,17 +241,20 @@ window.ITEMS = [
    {
     "slug": "black",
     "name": "Black",
-    "hex": "#1a1a1c"
+    "hex": "#1a1a1c",
+    "full": "20250821-282d0a90-7e57-11f0-8a0e-2dbefbaea802.jpg"
    },
    {
     "slug": "city-grey-heather",
     "name": "City Grey Heather",
-    "hex": "#9b9ea3"
+    "hex": "#9b9ea3",
+    "full": "20250821-2aa63160-7e57-11f0-bb16-cbe530c74500.jpg"
    },
    {
     "slug": "dark-mountain-heather",
     "name": "Dark Mountain Heather",
-    "hex": "#3e4a53"
+    "hex": "#3e4a53",
+    "full": "20250821-2d780590-7e57-11f0-98a5-a7142ba24913.jpg"
    }
   ]
  },
@@ -244,17 +271,20 @@ window.ITEMS = [
    {
     "slug": "collegiate-navy",
     "name": "Collegiate Navy",
-    "hex": "#1f2a48"
+    "hex": "#1f2a48",
+    "full": "20260108-4e383343-b33a-4d31-90c4-3669938725de.jpg"
    },
    {
     "slug": "black",
     "name": "Black",
-    "hex": "#1a1a1c"
+    "hex": "#1a1a1c",
+    "full": "20260108-f83cc891-f972-48c1-9273-11fa1572a7b0.jpg"
    },
    {
     "slug": "columbia-grey",
     "name": "Columbia Grey",
-    "hex": "#7c8085"
+    "hex": "#7c8085",
+    "full": "20260108-ce0778b6-f0a1-4ca7-a3f2-6744ea7b2580.jpg"
    }
   ]
  },
@@ -271,17 +301,20 @@ window.ITEMS = [
    {
     "slug": "collegiate-navy",
     "name": "Collegiate Navy",
-    "hex": "#1f2a48"
+    "hex": "#1f2a48",
+    "full": "20260108-18d96210-efc5-4cb5-a084-5c9e53051736.jpg"
    },
    {
     "slug": "black",
     "name": "Black",
-    "hex": "#1a1a1c"
+    "hex": "#1a1a1c",
+    "full": "20260108-de7e07b1-d8d6-441c-8619-0c518080497d.jpg"
    },
    {
     "slug": "columbia-grey",
     "name": "Columbia Grey",
-    "hex": "#7c8085"
+    "hex": "#7c8085",
+    "full": "20260108-6d979bf2-9b0e-456f-8ac3-b3010244aa91.jpg"
    }
   ]
  },
@@ -298,7 +331,8 @@ window.ITEMS = [
    {
     "slug": "black",
     "name": "Black",
-    "hex": "#1a1a1c"
+    "hex": "#1a1a1c",
+    "full": "20250821-417b4fd0-7e57-11f0-9214-55783464fe6e.jpg"
    }
   ]
  },
@@ -315,17 +349,20 @@ window.ITEMS = [
    {
     "slug": "collegiate-navy",
     "name": "Collegiate Navy",
-    "hex": "#1f2a48"
+    "hex": "#1f2a48",
+    "full": "20250821-98ed4dd0-7e5f-11f0-8d61-1ddc41f5f797.jpg"
    },
    {
     "slug": "black",
     "name": "Black",
-    "hex": "#1a1a1c"
+    "hex": "#1a1a1c",
+    "full": "20250821-94064870-7e5f-11f0-82bf-3d131de0d543.jpg"
    },
    {
     "slug": "charcoal-heather",
     "name": "Charcoal Heather",
-    "hex": "#4b4c52"
+    "hex": "#4b4c52",
+    "full": "20250821-96763610-7e5f-11f0-a7fe-cffac77441d6.jpg"
    }
   ]
  },
@@ -342,12 +379,14 @@ window.ITEMS = [
    {
     "slug": "black",
     "name": "Black",
-    "hex": "#1a1a1c"
+    "hex": "#1a1a1c",
+    "full": "20250821-e8dfa5f0-7e5f-11f0-a3a2-3565c2ff8302.jpg"
    },
    {
     "slug": "charcoal-heather",
     "name": "Charcoal Heather",
-    "hex": "#4b4c52"
+    "hex": "#4b4c52",
+    "full": "20250821-eb4d6c60-7e5f-11f0-95a8-2b0c84edbf4f.jpg"
    }
   ]
  },
@@ -364,17 +403,20 @@ window.ITEMS = [
    {
     "slug": "collegiate-navy",
     "name": "Collegiate Navy",
-    "hex": "#1f2a48"
+    "hex": "#1f2a48",
+    "full": "20260108-25608f81-9051-4d50-b2e4-8517074095b6.jpg"
    },
    {
     "slug": "black",
     "name": "Black",
-    "hex": "#1a1a1c"
+    "hex": "#1a1a1c",
+    "full": "20260108-f1351897-0a2b-4abb-8c9f-6625932d0c4e.jpg"
    },
    {
     "slug": "graphite",
     "name": "Graphite",
-    "hex": "#4c5056"
+    "hex": "#4c5056",
+    "full": "20261030-34aa8c40-0c6d-4c9a-ae4e-4339e58bffb0.jpg"
    }
   ]
  },
@@ -391,12 +433,14 @@ window.ITEMS = [
    {
     "slug": "black",
     "name": "Black",
-    "hex": "#1a1a1c"
+    "hex": "#1a1a1c",
+    "full": "20250821-e1553f20-7e56-11f0-9cdb-e31f1443dccf.jpg"
    },
    {
     "slug": "city-grey",
     "name": "City Grey",
-    "hex": "#8e9297"
+    "hex": "#8e9297",
+    "full": "20250821-e3b26d10-7e56-11f0-ad25-bbe037dec631.jpg"
    }
   ]
  },
@@ -413,7 +457,8 @@ window.ITEMS = [
    {
     "slug": "black",
     "name": "Black",
-    "hex": "#1a1a1c"
+    "hex": "#1a1a1c",
+    "full": "20250821-3e3b4e80-7e62-11f0-a15f-2ff6d9dde2df.jpg"
    }
   ]
  }

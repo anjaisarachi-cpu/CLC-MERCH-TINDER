@@ -7,6 +7,8 @@
   const HST = 0.13, OFF = 0.25;
   const final = (p) => p * (1 - OFF) * (1 + HST); // free standard shipping
   const imgSrc = (item, slug) => "img/" + item.id + "--" + slug + ".webp";
+  // full-size photo from ImprintNow's image server; falls back to our small copy
+  const bigSrc = (item, slug) => { const c = item.colours.find((x) => x.slug === slug); return c && c.full ? "https://static.imprintnow.ca/" + c.full : imgSrc(item, slug); };
   const esc = (s) => String(s).replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
   const store = {
     get(k) { try { return JSON.parse(localStorage.getItem("clc-" + k)); } catch (e) { return null; } },
@@ -61,9 +63,10 @@
     card.innerHTML =
       '<div class="photo">' + (item.pick ? '<span class="badge">Editor\'s pick</span>' : "") +
       '<span class="stamp yes">YES</span><span class="stamp no">NOPE</span>' +
-      '<img alt="' + esc(item.name + " in " + shownName) + '" src="' + imgSrc(item, shown) + '"></div>' +
+      '<img alt="' + esc(item.name + " in " + shownName) + '" referrerpolicy="no-referrer" src="' + bigSrc(item, shown) + '" onerror="this.onerror=null;this.src=\'' + imgSrc(item, shown) + '\'">' +
+      '<button type="button" class="zoom-btn" aria-label="Zoom in on photo">⤢ Zoom</button></div>' +
       '<div class="info"><div class="row"><h3>' + esc(item.name) + '</h3><span class="price">~' + money(final(item.p5)) + '<small>est. final, each</small></span></div>' +
-      '<div class="meta">' + esc(item.cut + " · " + item.type) + "</div>" +
+      '<div class="meta">' + esc(item.cut + " · " + item.type) + ' · <a href="' + esc(item.url) + '" target="_blank" rel="noopener">View on ImprintNow ↗</a></div>' +
       '<div class="prices"><span>5 ordered: <b>' + money(item.p5) + '</b></span><span>10 ordered: <b>' + money(item.p10) + "</b></span></div>" +
       '<p class="fine pnote">Unit prices are before 25% off. Estimate = 5-order price − 25% + 13% HST, free shipping.</p>' +
       (idx === 0 && !tipDone ? '<div class="tip" role="note">Pick every colour you\'re OK with</div>' : "") +
@@ -83,6 +86,16 @@
         renderCard();
       })
     );
+    const openZoom = () => {
+      const z = $("zoom"), zi = $("zoom-img");
+      zi.onerror = () => { zi.onerror = null; zi.src = imgSrc(item, shown); };
+      zi.src = bigSrc(item, shown); zi.alt = item.name + " in " + shownName;
+      zi.classList.remove("big"); z.hidden = false; $("zoom-close").focus();
+    };
+    card.querySelector(".zoom-btn").addEventListener("click", (e) => { e.stopPropagation(); openZoom(); });
+    card.querySelector(".zoom-btn").addEventListener("pointerdown", (e) => e.stopPropagation());
+    card.querySelector(".meta a").addEventListener("pointerdown", (e) => e.stopPropagation());
+    card.querySelector(".photo img").addEventListener("click", openZoom);
     const all = card.querySelector("[data-all]");
     if (all) all.addEventListener("click", (e) => { e.stopPropagation(); okColours[item.id] = item.colours.map((c) => c.slug); renderCard(); });
     drag(card);
@@ -102,16 +115,17 @@
   $("btn-yes").addEventListener("click", () => decide("yes"));
   $("btn-no").addEventListener("click", () => decide("no"));
   document.addEventListener("keydown", (e) => {
-    if ($("s-swipe").hidden) return;
+    if ($("s-swipe").hidden || !$("zoom").hidden) return;
     if (e.key === "ArrowRight") decide("yes");
     if (e.key === "ArrowLeft") decide("no");
   });
 
   function drag(card) {
-    let x0 = 0, y0 = 0, dx = 0, active = false;
+    let x0 = 0, y0 = 0, dx = 0, active = false, onPhoto = false;
     const yes = card.querySelector(".stamp.yes"), no = card.querySelector(".stamp.no");
     card.addEventListener("pointerdown", (e) => {
       if (e.target.closest(".dots")) return;
+      onPhoto = !!e.target.closest(".photo");
       active = true; x0 = e.clientX; y0 = e.clientY; dx = 0;
       card.classList.add("dragging"); card.setPointerCapture(e.pointerId);
     });
@@ -123,16 +137,29 @@
       yes.style.opacity = Math.max(0, Math.min(1, dx / 90));
       no.style.opacity = Math.max(0, Math.min(1, -dx / 90));
     });
-    const end = () => {
+    const end = (e) => {
       if (!active) return;
       active = false; card.classList.remove("dragging");
       if (dx > 90) decide("yes");
       else if (dx < -90) decide("no");
-      else { card.style.transform = ""; yes.style.opacity = 0; no.style.opacity = 0; }
+      else {
+        card.style.transform = ""; yes.style.opacity = 0; no.style.opacity = 0;
+        if (Math.abs(dx) < 6 && onPhoto && e && e.type === "pointerup") card.querySelector(".zoom-btn").click();
+      }
     };
     card.addEventListener("pointerup", end);
     card.addEventListener("pointercancel", end);
   }
+
+  // ---- zoom ----
+  const closeZoom = () => { $("zoom").hidden = true; };
+  $("zoom-close").addEventListener("click", closeZoom);
+  $("zoom-img").addEventListener("click", (e) => {
+    const im = e.currentTarget, r = im.getBoundingClientRect();
+    im.style.transformOrigin = ((e.clientX - r.left) / r.width) * 100 + "% " + ((e.clientY - r.top) / r.height) * 100 + "%";
+    im.classList.toggle("big");
+  });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("zoom").hidden) closeZoom(); });
 
   // ---- size + submit ----
   function finishDeck() {
