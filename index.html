@@ -2,144 +2,24 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CLC Merch</title>
-<meta name="description" content="Corporate Law Club merch: swipe on Columbia pieces and see what the team picked.">
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/png" href="img/favicon.png">
-<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Public+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="styles.css?v=1795809128">
+<style>
+  :root{--black:#0b0b0d;--gold:#f4b73f}
+  html,body{margin:0;height:100%;background:var(--black);color:#fff;font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+  main{min-height:100%;display:flex;flex-direction:column;justify-content:center;gap:16px;max-width:420px;margin:0 auto;padding:32px 20px;box-sizing:border-box}
+  img{width:100%;max-width:300px}
+  h1{margin:0;font-size:36px}
+  p{margin:0;opacity:.8}
+</style>
 </head>
 <body>
-<main id="app">
-
-  <!-- 1. Name -->
-  <section class="screen dark" id="s-name">
-    <div class="wrap center">
-      <img class="logo" src="img/clc-logo-white.png" alt="CLC Corporate Law Club">
-      <h1>Merch time</h1>
-      <p class="lead">Swipe right on what you'd wear, left on what you wouldn't. Takes about two minutes.</p>
-      <h2 class="who-q">Who are you?</h2>
-      <div id="people" class="people"></div>
-      <p class="fine" id="people-meta"></p>
-    </div>
-  </section>
-
-  <!-- 2. Intro -->
-  <section class="screen" id="s-intro" hidden>
-    <div class="wrap stack-lg">
-      <p class="eyebrow">Before you swipe, <span id="hello-name"></span></p>
-      <h2>How this order works</h2>
-
-      <article class="point">
-        <h3>One or two group orders</h3>
-        <p>Shipping is charged per order, so ordering one by one would add a lot to everyone's cost. We'll place <b>one order for everyone</b>, or <b>two: one for men's and one for women's</b>.</p>
-        <p>Each batch will be <b>one colour</b>, so when you swipe, tap every colour you'd be OK with. The more open you are, the easier it is to land on a colour everyone accepts.</p>
-        <details>
-          <summary>More detail</summary>
-          <p>Shipping drops a lot once we order 3 or more of the same piece. So we could also split into 3 smaller batches (for example, 3+ people who all want the same piece) if that suits people better.</p>
-          <p>If you want more than one piece, that works too. Mention it in the comment box at the end.</p>
-        </details>
-      </article>
-
-      <article class="point accent">
-        <h3>25% off, but not for long</h3>
-        <p>ImprintNow has a Black Friday code, <b>BLACKFRIDAY25</b>, for 25% off. It has no end date and ImprintNow says it can be changed or cancelled at any time without notice, so the sooner we decide, the better our chance of getting it.</p>
-        <p class="fine">The code covers the products, not shipping or tax, and saves up to $500 per order.</p>
-      </article>
-
-      <article class="point">
-        <h3>How the prices work</h3>
-        <p>Each card shows the price per piece (CAD, embroidery included) if we order <b>5</b> or <b>10</b>, before the discount.</p>
-        <p>The big number is an <b>estimated final price</b>: the 5-order price, minus 25%, plus 13% HST. Shipping is free if we pick the slowest delivery (around Dec 28 to 29). Faster shipping adds roughly $7.50 to $12.50 per piece.</p>
-      </article>
-
-      <article class="point logo-point">
-        <div class="logo-tile"><img src="img/clc-logo-white.png" alt="CLC Corporate Law Club logo in white"></div>
-        <div>
-          <h3>Our logo, embroidered</h3>
-          <p>This is the logo that goes on the chest. It will be <b>embroidered</b> (stitched in thread), not printed, about 3 inches wide.</p>
-        </div>
-      </article>
-
-      <button class="btn primary" id="start">Start swiping</button>
-    </div>
-  </section>
-
-  <!-- 3. Swipe -->
-  <section class="screen" id="s-swipe" hidden>
-    <div class="wrap swipe-wrap">
-      <div class="topbar">
-        <span id="progress">1 / 16</span>
-        <span class="fine">Est. final = −25% + HST</span>
-      </div>
-      <div class="deck" id="deck" aria-live="polite"></div>
-      <div class="actions">
-        <button class="round no" id="btn-no" aria-label="Pass">✕</button>
-        <button class="round yes" id="btn-yes" aria-label="Like">♥</button>
-      </div>
-      <p class="hint fine">Swipe or use the buttons. Tap the photo to zoom. Tap every colour dot you'd be OK with: each batch will be one colour.</p>
-    </div>
-  </section>
-
-  <!-- 4. Size -->
-  <section class="screen" id="s-size" hidden>
-    <div class="wrap stack-lg">
-      <h2>Last step</h2>
-      <div id="team-mini"></div>
-      <h3>Your picks</h3>
-      <div id="my-likes" class="mini-list"></div>
-      <form id="size-form" class="stack">
-        <label for="size">Your usual size</label>
-        <p class="fine">Sizes run differently from item to item: a men's M is 40 to 49 inches around the chest depending on the piece. We'll confirm your size for the final pick before ordering.</p>
-        <details class="sz-all">
-          <summary>Size charts by item</summary>
-          <p class="fine">Garment measurements in inches. Chest is all the way around.</p>
-          <div id="size-charts"></div>
-        </details>
-        <select id="size" required>
-          <option value="">Choose a size</option>
-          <option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option><option>3XL</option>
-        </select>
-        <label for="comment">Anything else? <span class="fine">(optional)</span></label>
-        <textarea id="comment" rows="3" maxlength="400" placeholder="e.g. I'd want two pieces, or I'd pay more for the Hart Mountain"></textarea>
-        <button class="btn primary" type="submit" id="submit">Send my picks</button>
-        <p class="fine" id="submit-msg"></p>
-      </form>
-      <button class="btn ghost" id="restart2" type="button">Start over from the beginning</button>
-    </div>
-  </section>
-
-  <!-- 5. Results -->
-  <section class="screen" id="s-results" hidden>
-    <div class="wrap stack-lg">
-      <p class="eyebrow">Thanks, your picks are in</p>
-      <h2>What the team wants</h2>
-      <p class="count-line" id="results-meta">Loading…</p>
-      <div id="leaders"></div>
-      <div class="tabs" role="tablist">
-        <button type="button" role="tab" data-view="item" aria-selected="true">By item</button>
-        <button type="button" role="tab" data-view="person" aria-selected="false">Who liked what</button>
-      </div>
-      <div id="results" class="results"></div>
-      <p class="fine">Estimates are per piece after 25% off, with 13% HST and free shipping. Check back later to see more votes.</p>
-      <button class="btn primary" id="edit" type="button">Edit my picks</button>
-      <button class="btn ghost" id="restart" type="button">Start over from the beginning</button>
-      <button class="link center-link" id="switch" type="button">Not you? Switch person</button>
-    </div>
-  </section>
-
+<main>
+  <img src="img/clc-logo-white.png" alt="CLC Corporate Law Club">
+  <h1>Voting is closed</h1>
+  <p>Thanks to everyone who swiped. All 10 votes are in, and Anjais is placing the order.</p>
 </main>
-<div class="zoom" id="zoom" role="dialog" aria-modal="true" aria-label="Photo" hidden>
-  <button type="button" class="zoom-close" id="zoom-close" aria-label="Close">✕</button>
-  <img id="zoom-img" alt="" referrerpolicy="no-referrer">
-  <p class="zoom-hint">Tap the photo to zoom in or out</p>
-</div>
-<script src="config.js?v=1795809128"></script>
-<script src="data.js?v=1795809128"></script>
-<script src="app.js?v=1795809128"></script>
 </body>
 </html>
